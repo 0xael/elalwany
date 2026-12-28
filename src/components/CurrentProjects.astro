@@ -1,25 +1,149 @@
 ---
-const highlights = [
-    'Co-developed the Application Vulnerability Report (AVR) — a platform-wide service scanning runtime applications across Cloud Foundry to surface open-source vulnerabilities at SAP scale, now part of SAP’s All-in on AI initiative.',
-    'Co-architected AVR’s scanning pipeline with a Kafka ingestion layer and Redis caching tier, improving scan throughput and cutting end-to-end detection latency.',
-    'Designed and operate GitOps pipelines on BTP and Gardener with Helm, Flux, and Kustomize for reproducible, audit-friendly deployments.',
-    'Contributing to SAP\'s open-source <a href="https://sap.github.io/crossplane-provider-docs/" target="_blank" class="underline">Crossplane Providers</a> — Kubernetes-native controllers that let teams provision and manage SAP BTP services declaratively through the Crossplane control plane. Owner of the AI Core Provider.',
+const VISIBLE_COUNT = 1;
+
+const roles = [
+    {
+        title: 'AI Platform Engineer',
+        company: 'SAP AI Core & Cloud Operations',
+        location: 'Berlin',
+        period: 'Dec 2026 – Present',
+        summary: 'Building the infrastructure behind SAP AI Core, SAP’s production AI platform.',
+        highlights: [
+            'Develop cloud-native microservices on Kubernetes, engineered for scalability and resilience, with end-to-end tuning of latency, throughput, and cost.',
+            'Design and automate CI/CD on GitHub for AI Core’s large-scale microservice deployments, covering testing, releases, and rollouts.',
+            'Evolve observability and SRE across AI Core: metrics, logs, tracing, SLIs/SLOs, alerting, incident response, and postmortems to cut MTTR and raise reliability.',
+            'Own the AI Core Provider in SAP\'s open-source <a href="https://sap.github.io/crossplane-provider-docs/" target="_blank" class="underline">Crossplane Providers</a>, letting teams provision AI Core declaratively from Kubernetes.',
+            'Mentor engineers, guide design and code quality, and help improve engineering practices across global, cross-functional teams.',
+        ],
+    },
+    {
+        title: 'Platform Security Engineer',
+        company: 'SAP BTP Cyber Defense Engineering',
+        location: 'Munich',
+        period: 'Jan 2025 – Nov 2026',
+        summary: 'Securing applications running on SAP BTP with platform-wide vulnerability scanning.',
+        highlights: [
+            'Co-developed the Application Vulnerability Report (AVR), a platform-wide service scanning runtime applications across Cloud Foundry to surface security risks at SAP scale.',
+            'Co-architected AVR’s scanning pipeline with a Kafka ingestion layer and Redis caching tier, improving scan throughput and cutting end-to-end detection latency.',
+            'Built an event-driven security data pipeline on serverless functions for automated vulnerability management.',
+            'Designed and operated GitOps pipelines on BTP and Gardener with Helm, Flux, and Kustomize for reproducible, audit-friendly deployments.',
+        ],
+    },
+    {
+        title: 'Technical Consultant — Cloud Engineer',
+        company: 'NTT DATA',
+        location: 'Munich',
+        period: 'Mar 2023 – Dec 2024',
+        summary: 'Building cloud infrastructure for a connected-vehicles platform serving telemetry from millions of vehicles.',
+        highlights: [
+            'Built Quarkus/Java microservices on Kubernetes and AWS for a connected-vehicles platform serving telemetry from millions of vehicles.',
+            'Owned infrastructure-as-code on AWS with Terraform, standardizing environment provisioning and cutting deployment lead time.',
+            'Integrated and tuned Kafka Connectors in a high-throughput streaming architecture for vehicle event ingestion.',
+        ],
+    },
+    {
+        title: 'Software Engineer (Vocational)',
+        company: 'SAP',
+        location: 'Budapest',
+        period: 'Aug 2021 – Jan 2023',
+        summary: 'Building observability tooling and microservices for SAP Business Network.',
+        highlights: [
+            'Contributed to Monitor of Monitors, an observability tool in Go and Python feeding Grafana/Prometheus for cross-service health visibility.',
+            'Developed Spring Boot microservices for SAP Business Network, a large-scale B2B platform.',
+            'Built query and indexing flows on an Elasticsearch-backed big-data stack.',
+        ],
+    },
 ];
 ---
-<section id="now" class="scroll-mt-20 border-t border-[var(--border-color)] py-20">
-    <h2 class="mb-8 text-sm font-medium uppercase tracking-widest text-[var(--accent)]">Currently</h2>
-    <div class="max-w-2xl">
-        <div class="mb-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 class="text-2xl font-semibold text-[var(--text-primary)]">Software Engineer</h3>
-            <span class="text-lg text-[var(--text-secondary)]">&middot; SAP</span>
-        </div>
-        <ul class="space-y-4">
-            {highlights.map((item) => (
-                <li class="flex gap-3 text-[var(--text-secondary)]">
-                    <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-                    <span set:html={item} />
-                </li>
-            ))}
-        </ul>
+<section id="experience" class="scroll-mt-20 border-t border-[var(--border-color)] py-20">
+    <h2 class="mb-8 text-sm font-medium uppercase tracking-widest text-[var(--accent)]">Work Experience</h2>
+    <div class="max-w-2xl space-y-12">
+        {roles.map((role, i) => {
+            // A role with a summary shows it as a headline and folds all bullets into the dropdown.
+            const visible = role.summary ? [] : role.highlights.slice(0, VISIBLE_COUNT);
+            const hidden = role.summary ? role.highlights : role.highlights.slice(VISIBLE_COUNT);
+            const expandable = hidden.length > 0;
+            const panelId = `role-more-${i}`;
+            const header = (
+                <>
+                    <span class="role-title block text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">{role.title}</span>
+                    <span class="mt-1 block text-sm text-[var(--text-secondary)]">
+                        {role.company} &middot; {role.location} &middot; {role.period}
+                    </span>
+                </>
+            );
+            return (
+                <div class="role">
+                    <h3 class="mb-5">
+                        {expandable ? (
+                            <button
+                                type="button"
+                                class="role-toggle group flex w-full cursor-pointer items-start justify-between gap-4 text-left"
+                                aria-expanded="false"
+                                aria-controls={panelId}
+                            >
+                                <span>{header}</span>
+                                <svg class="role-chevron mt-2 h-5 w-5 shrink-0 text-[var(--text-secondary)] transition-transform duration-200 group-hover:text-[var(--accent)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        ) : header}
+                    </h3>
+                    {role.summary && (
+                        <p class="text-[var(--text-secondary)]">{role.summary}</p>
+                    )}
+                    {visible.length > 0 && <ul class="space-y-3">
+                        {visible.map((item) => (
+                            <li class="flex gap-3 text-[var(--text-secondary)]">
+                                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
+                                <span set:html={item} />
+                            </li>
+                        ))}
+                    </ul>}
+                    {expandable && (
+                        <div id={panelId} class={role.summary ? 'mt-5' : 'mt-3'} hidden>
+                            {hidden.length > 0 && (
+                                <ul class="space-y-3">
+                                    {hidden.map((item) => (
+                                        <li class="flex gap-3 text-[var(--text-secondary)]">
+                                            <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
+                                            <span set:html={item} />
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    )}
+                </div>
+            );
+        })}
     </div>
 </section>
+
+<style>
+    .role-title {
+        transition: color 200ms ease, text-shadow 200ms ease;
+    }
+    .role-toggle:hover .role-title,
+    .role-toggle:focus-visible .role-title {
+        color: var(--accent);
+        text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+    .role-toggle[aria-expanded='true'] .role-chevron {
+        transform: rotate(180deg);
+    }
+</style>
+
+<script>
+    // Delegated on document so it survives ClientRouter page swaps,
+    // which replace the DOM without re-running module scripts.
+    document.addEventListener('click', (event) => {
+        const button = (event.target as Element | null)?.closest<HTMLButtonElement>('.role-toggle');
+        if (!button) return;
+        const panel = document.getElementById(button.getAttribute('aria-controls') ?? '');
+        if (!panel) return;
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        panel.hidden = expanded;
+    });
+</script>
