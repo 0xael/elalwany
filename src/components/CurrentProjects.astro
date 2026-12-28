@@ -12,7 +12,6 @@ const roles = [
             'Develop cloud-native microservices on Kubernetes, engineered for scalability and resilience, with end-to-end tuning of latency, throughput, and cost.',
             'Design and automate CI/CD on GitHub for AI Core’s large-scale microservice deployments, covering testing, releases, and rollouts.',
             'Evolve observability and SRE across AI Core: metrics, logs, tracing, SLIs/SLOs, alerting, incident response, and postmortems to cut MTTR and raise reliability.',
-            'Own the AI Core Provider in SAP\'s open-source <a href="https://sap.github.io/crossplane-provider-docs/" target="_blank" class="underline">Crossplane Providers</a>, letting teams provision AI Core declaratively from Kubernetes.',
             'Mentor engineers, guide design and code quality, and help improve engineering practices across global, cross-functional teams.',
         ],
     },
@@ -54,16 +53,45 @@ const roles = [
         ],
     },
 ];
+
+const community = [
+    {
+        title: 'Open-Source Maintainer — Crossplane Providers',
+        company: 'SAP',
+        location: 'Open source',
+        period: 'Dec 2026 – Present',
+        summary: 'Owner of the AI Core Provider in SAP’s open-source Crossplane Providers.',
+        highlights: [
+            'Maintain the AI Core Provider in SAP\'s <a href="https://sap.github.io/crossplane-provider-docs/" target="_blank" class="underline">Crossplane Providers</a>, Kubernetes-native controllers that let teams provision SAP BTP services, including AI Core, declaratively.',
+        ],
+    },
+    {
+        title: 'Computer Science Instructor (Teaching Assistant)',
+        company: 'Eötvös Loránd University',
+        location: 'Budapest',
+        period: 'Feb 2022 – Jun 2022 · Part-time',
+        summary: 'Teaching core computer science courses to BSc students.',
+        highlights: [
+            'Taught algorithms and data structures, object-oriented design patterns, and programming paradigms in C++.',
+        ],
+    },
+];
+
+const sections = [
+    { id: 'experience', heading: 'Work Experience', items: roles },
+    { id: 'community', heading: 'Community Work & Positions', items: community },
+];
 ---
-<section id="experience" class="scroll-mt-20 border-t border-[var(--border-color)] py-20">
-    <h2 class="mb-8 text-sm font-medium uppercase tracking-widest text-[var(--accent)]">Work Experience</h2>
+{sections.map((section) => (
+<section id={section.id} class="scroll-mt-20 border-t border-[var(--border-color)] py-20">
+    <h2 class="mb-8 text-sm font-medium uppercase tracking-widest text-[var(--accent)]">{section.heading}</h2>
     <div class="max-w-2xl space-y-12">
-        {roles.map((role, i) => {
+        {section.items.map((role, i) => {
             // A role with a summary shows it as a headline and folds all bullets into the dropdown.
             const visible = role.summary ? [] : role.highlights.slice(0, VISIBLE_COUNT);
             const hidden = role.summary ? role.highlights : role.highlights.slice(VISIBLE_COUNT);
             const expandable = hidden.length > 0;
-            const panelId = `role-more-${i}`;
+            const panelId = `${section.id}-more-${i}`;
             const header = (
                 <>
                     <span class="role-title block text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">{role.title}</span>
@@ -119,6 +147,7 @@ const roles = [
         })}
     </div>
 </section>
+))}
 
 <style>
     .role-title {
