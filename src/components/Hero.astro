@@ -3,12 +3,12 @@ import { Image } from 'astro:assets';
 import headshot from '../assets/headshot-square.png';
 ---
 <section class="grid items-center gap-10 pt-12 pb-16 sm:grid-cols-[1fr_auto] sm:gap-16 sm:pt-24 sm:pb-24">
-    <div>
-        <p class="label mb-8">Aly Elalwany &mdash; Platform Engineer, SAP AI Core</p>
-        <h1 class="max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl">
+    <div class="text-center sm:text-left">
+        <p class="label mb-8">Aly Elalwany &verbar; Platform Engineer, AI Infrastructure</p>
+        <h1 class="mx-auto max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-[var(--text-primary)] sm:mx-0 sm:text-6xl lg:text-7xl">
             Building the platform that AI&nbsp;runs&nbsp;on.
         </h1>
-        <nav aria-label="Hero" class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
+        <nav aria-label="Hero" class="mt-10 flex flex-wrap justify-center gap-x-8 sm:justify-start gap-y-3 text-sm font-medium">
             <a href="#about" class="group no-underline text-[var(--text-primary)]">
                 <span class="border-b border-[var(--text-primary)] pb-0.5 transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">Profile</span>
                 <span aria-hidden="true" class="ml-1 inline-block transition-transform group-hover:translate-x-0.5">&rarr;</span>
@@ -19,7 +19,7 @@ import headshot from '../assets/headshot-square.png';
             </a>
         </nav>
     </div>
-    <div class="order-first aspect-square w-44 shrink-0 overflow-hidden rounded-full border-[3px] border-[var(--border-color)] sm:order-none sm:w-56">
+    <div class="order-first justify-self-center aspect-square w-44 shrink-0 overflow-hidden rounded-full border-[3px] border-[var(--border-color)] sm:order-none sm:justify-self-end sm:w-56">
         <Image
             src={headshot}
             alt="Portrait of Aly Elalwany"
