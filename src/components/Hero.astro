@@ -2,16 +2,12 @@
 import { Image } from 'astro:assets';
 import headshot from '../assets/headshot-burgundy.png';
 ---
-<section class="grid items-end gap-10 pt-12 pb-16 sm:grid-cols-[1fr_auto] sm:gap-16 sm:pt-24 sm:pb-24">
+<section class="grid items-center gap-10 pt-12 pb-16 sm:grid-cols-[1fr_auto] sm:gap-16 sm:pt-24 sm:pb-24">
     <div>
-        <p class="label mb-8">Aly Elalwany &mdash; Senior Engineer, SAP AI Core</p>
+        <p class="label mb-8">Aly Elalwany &mdash; Platform Engineer, SAP AI Core</p>
         <h1 class="max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl">
             Building the platform that AI&nbsp;runs&nbsp;on.
         </h1>
-        <p class="mt-8 max-w-xl text-lg text-[var(--text-secondary)]">
-            Cloud-native infrastructure, GitOps and SRE for AI workloads at scale &mdash;
-            on Kubernetes, across Europe.
-        </p>
         <nav aria-label="Hero" class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
             <a href="#about" class="group no-underline text-[var(--text-primary)]">
                 <span class="border-b border-[var(--text-primary)] pb-0.5 transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">Profile</span>
@@ -23,14 +19,16 @@ import headshot from '../assets/headshot-burgundy.png';
             </a>
         </nav>
     </div>
-    <Image
-        src={headshot}
-        alt="Portrait of Aly Elalwany"
-        width={640}
-        widths={[320, 480, 640, 960]}
-        sizes="(min-width: 640px) 320px, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="aspect-[4/5] w-full max-w-sm object-cover object-[center_30%] sm:w-80"
-    />
+    <div class="order-first aspect-square w-44 shrink-0 overflow-hidden rounded-full sm:order-none sm:w-72">
+        <Image
+            src={headshot}
+            alt="Portrait of Aly Elalwany"
+            width={640}
+            widths={[320, 480, 640, 960]}
+            sizes="(min-width: 640px) 288px, 176px"
+            loading="eager"
+            fetchpriority="high"
+            class="h-full w-full scale-[1.3] object-cover object-[center_12%]"
+        />
+    </div>
 </section>
