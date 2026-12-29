@@ -19,14 +19,14 @@ import headshot from '../assets/headshot-square.png';
             </a>
         </nav>
     </div>
-    <div class="order-first aspect-square w-44 shrink-0 overflow-hidden rounded-full sm:order-none sm:w-72">
+    <div class="order-first aspect-square w-44 shrink-0 overflow-hidden rounded-full border-[3px] border-[var(--border-color)] sm:order-none sm:w-56">
         <Image
             src={headshot}
             alt="Portrait of Aly Elalwany"
-            width={576}
-            widths={[176, 288, 352, 528, 576, 864]}
-            quality={90}
-            sizes="(min-width: 640px) 288px, 176px"
+            width={448}
+            widths={[176, 224, 352, 448, 528, 672]}
+            quality={95}
+            sizes="(min-width: 640px) 224px, 176px"
             loading="eager"
             fetchpriority="high"
             class="h-full w-full object-cover"
