@@ -12,13 +12,9 @@ interface Props {
 const { title, description, icon } = Astro.props;
 
 const navLinks = [
-  { href: '/#about', label: 'About' },
+  { href: '/#about', label: 'Profile' },
   { href: '/#experience', label: 'Experience' },
-  { href: '/#community', label: 'Community' },
-  { href: '/#services', label: 'Services' },
-  { href: '/#coaching', label: 'Coaching' },
-  { href: '/#certifications', label: 'Certs' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/blog', label: 'Writing' },
   { href: '/#contact', label: 'Contact' },
 ];
 ---
@@ -40,11 +36,11 @@ const navLinks = [
 </head>
 <body class="min-h-screen">
 <header class="sticky top-0 z-50 border-b border-[var(--border-color)] bg-[var(--bg-primary)]/80 backdrop-blur">
-    <nav class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-        <a href="/" class="text-sm font-semibold tracking-tight text-[var(--text-primary)] no-underline hover:text-[var(--accent)]">
+    <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <a href="/" class="text-sm font-medium tracking-tight text-[var(--text-primary)] no-underline hover:text-[var(--accent)]">
             Aly Elalwany
         </a>
-        <ul class="hidden gap-6 text-sm text-[var(--text-secondary)] sm:flex">
+        <ul class="hidden gap-8 text-xs font-medium uppercase tracking-[0.08em] text-[var(--text-secondary)] sm:flex">
             {navLinks.map((link) => (
                 <li>
                     <a href={link.href} class="no-underline transition-colors hover:text-[var(--accent)]">
@@ -85,7 +81,7 @@ const navLinks = [
     </ul>
 </header>
 
-<main class="mx-auto max-w-4xl px-6">
+<main class="mx-auto max-w-5xl px-6">
     <slot />
 
     <footer class="border-t border-[var(--border-color)] py-10">
@@ -120,8 +116,7 @@ const navLinks = [
   document.addEventListener('astro:page-load', function() {
     function getEffectiveTheme() {
       var stored = document.documentElement.getAttribute('data-theme');
-      if (stored) return stored;
-      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      return stored || 'light';
     }
 
     function updateIcons(theme) {
@@ -145,10 +140,6 @@ const navLinks = [
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
       updateIcons(next);
-    });
-
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function() {
-      if (!localStorage.getItem('theme')) updateIcons(getEffectiveTheme());
     });
 
     var menuToggle = document.getElementById('mobile-menu-toggle');
